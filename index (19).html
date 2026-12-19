@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도도부현</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-jp-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{--bg:#FFF7FA;--sky:#DDF0FA;--line:rgba(43,42,76,.13);--ink:#2B2A4C;--sub:#7C7FA0;--acc:#FF5C85;--accd:#E0446D;--pink:#FFE3EB;--mc:'Zen Maru Gothic','Pretendard JP',system-ui,sans-serif;--ui:'Zen Maru Gothic','Pretendard JP',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body,#root{height:100%}
+body{background:var(--bg);color:var(--ink);font:500 14px var(--ui)}
+.app{height:100dvh;display:flex;flex-direction:column}
+.scr{flex:1;min-height:0;display:flex;flex-direction:column;animation:in .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 15px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 0 rgba(43,42,76,.12);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:background .15s,transform .1s,box-shadow .1s}
+.btn:hover{background:#FFF0F4}.btn:active{transform:translateY(2px);box-shadow:0 0 0 rgba(0,0,0,0)}
+.btn.on{background:var(--pink);border-color:var(--acc);color:var(--accd);box-shadow:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 3px 0 var(--accd)}.btn.pri:hover{background:#FF7497}
+.btn.pri:active{box-shadow:0 0 0 var(--accd);transform:translateY(3px)}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg .btn{border:0;border-radius:0;background:transparent;box-shadow:none}.seg .btn:active{transform:none}.seg .btn.on{background:var(--pink)}.seg .btn+.btn{border-left:1px solid var(--line)}
+.seg.sm .btn{height:28px;padding:0 12px;font-size:12px}
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.hud.q{border-bottom:0}
+.bar{height:4px;background:rgba(43,42,76,.08)}.bar i{display:block;height:100%;background:var(--acc);border-radius:0 4px 4px 0;transition:width .35s ease}
+.stats{display:flex;gap:18px;margin-left:auto;font-variant-numeric:tabular-nums}
+.st{display:flex;flex-direction:column;align-items:flex-end;min-width:40px;line-height:1.25}
+.st span{font-size:11px;color:var(--sub)}.st b{font-size:18px;font-weight:900}
+.stats .st:first-child b{color:var(--acc)}
+.bump{animation:bump .3s ease}@keyframes bump{40%{transform:scale(1.25)}}
+.acts{display:flex;gap:8px}
+.sub{color:var(--sub)}
+.map,.home{background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.75' stroke-width='1.2'%3E%3Ccircle cx='24' cy='24' r='22'/%3E%3Ccircle cx='24' cy='24' r='15'/%3E%3Ccircle cx='24' cy='24' r='8'/%3E%3Ccircle cx='0' cy='0' r='22'/%3E%3Ccircle cx='0' cy='0' r='15'/%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='48' cy='0' r='22'/%3E%3Ccircle cx='48' cy='0' r='15'/%3E%3Ccircle cx='48' cy='0' r='8'/%3E%3C/g%3E%3C/svg%3E")}
+.map{flex:1;min-height:0;position:relative;overflow:hidden}
+.map path{transition:fill .2s}
+.tgt{animation:pulse 1.5s ease-in-out infinite}@keyframes pulse{50%{opacity:.7}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.8);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.msg{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;color:var(--sub)}
+.msg.res{background:var(--bg);overflow:auto;justify-content:flex-start;padding:24px}
+.rev{height:46px;display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;border-top:1px solid var(--line)}
+.rev b{font:900 20px var(--mc)}.rev .ja{color:var(--sub);font-size:16px}
+.rev>*{animation:fi .18s both}@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.rev .btn{height:30px}
+.gn{color:var(--acc);font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.panel{background:#fff;border-top:1px solid var(--line);padding:12px 14px;max-height:42dvh;overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.in,.slot{flex:1 1 140px;min-height:42px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:inherit;font-weight:700;font-size:16px;color:var(--ink);outline:0;background:var(--bg);transition:border-color .15s}
+.in:focus{border-color:var(--acc)}.in.bad{border-color:#C9184A}
+.row .btn{height:42px}
+.kin .btn{height:48px}
+.kin .ib{width:52px;padding:0}
+.field{position:relative;flex:1 1 200px;display:flex}
+.field .in{flex:1;height:48px;padding-right:40px;font-size:24px;letter-spacing:.12em}
+.ic{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:transparent;border:0;border-radius:50%;color:var(--sub);cursor:pointer}
+.ic:hover{background:var(--pink);color:var(--accd)}
+.sortbar{margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:10px}
+.k{height:44px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 0 rgba(43,42,76,.12);color:var(--ink);font:700 20px var(--mc);cursor:pointer;transition:background .12s,transform .1s,box-shadow .1s}
+.k:hover{background:#FFF0F4}.k:active{transform:translateY(2px);box-shadow:none;background:var(--acc);color:#fff}
+.gl{grid-column:1/-1;font-size:11px;font-weight:700;color:var(--sub);margin-top:6px}
+.shake{animation:sk .24s}@keyframes sk{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.home{flex:1;min-height:0;position:relative;display:flex;align-items:center;padding:24px 24px 24px max(24px,8vw);overflow:auto}
+.hmap{position:absolute;inset:0 0 0 auto;width:62%}.hmap svg{display:block;position:relative}
+.sun{position:absolute;right:10%;top:50%;width:min(34vw,360px);aspect-ratio:1;border-radius:50%;background:#FFB3C6;opacity:.85;transform:translateY(-50%);animation:sun 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sun{from{opacity:0;transform:translateY(-35%) scale(.9)}to{opacity:.85;transform:translateY(-50%)}}
+.petals{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petals i{position:absolute;top:-24px;width:11px;height:14px;background:#FFC2D1;border-radius:70% 0 70% 0;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(70px,110vh) rotate(360deg)}}
+@media(max-width:700px){.hmap{width:100%}.hbox h1{font-size:48px!important}}
+.hbox{position:relative;z-index:1;width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
+.hbox h1{font:900 64px/1.05 var(--mc);letter-spacing:.04em}
+.lab{color:var(--sub);font-size:13px;font-weight:700;margin-top:16px}
+.chips,.step{display:flex;gap:8px;flex-wrap:wrap}
+.chips .btn{min-width:48px;font-variant-numeric:tabular-nums}
+.in.num{flex:1 1 auto;min-width:0;text-align:center;font-variant-numeric:tabular-nums}
+.big{height:50px!important;font-size:16px}
+.rec{display:flex;justify-content:space-between;color:var(--sub);font-size:13px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;font-variant-numeric:tabular-nums}.rec b{color:var(--acc);font-weight:900}
+.rbox{width:100%;max-width:420px;margin:auto;display:flex;flex-direction:column;gap:6px;font-variant-numeric:tabular-nums}
+.gr{width:104px;height:104px;border:4px solid var(--acc);border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 56px/1 var(--mc);color:var(--acc);margin-bottom:14px;animation:stamp .5s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes stamp{from{opacity:0;transform:scale(2) rotate(-16deg)}to{opacity:1;transform:rotate(-6deg)}}
+.rbox p{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);color:var(--sub);animation:fi .4s both}.rbox p b{color:var(--ink);font-weight:900}
+.rbox p:nth-of-type(1){animation-delay:.3s}.rbox p:nth-of-type(2){animation-delay:.38s}.rbox p:nth-of-type(3){animation-delay:.46s}.rbox p:nth-of-type(4){animation-delay:.54s}.rbox p:nth-of-type(5){animation-delay:.62s}
+.rbox .acts{margin-top:18px}.rbox .acts .btn{flex:1}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700}
+.pop{position:absolute;width:270px;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 0 rgba(43,42,76,.1);padding:12px 15px;animation:pop .16s ease-out both}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.pn{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.pn b{font:900 20px var(--mc)}.pn span{color:var(--sub)}
+.pr{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:13px}.pr span{color:var(--sub)}.pr b{text-align:right;font-weight:700}
+.pt{margin-top:8px;font-size:12.5px;line-height:1.55;color:var(--sub)}
+.ps{margin-top:6px;font-size:11px;color:#A9ACC4}
+.foot{padding:6px 14px;border-top:1px solid var(--line);color:var(--sub);font-size:12px;text-align:right;background:var(--bg)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+const h=React.createElement,{useState,useEffect,useRef,useMemo}=React;
+const PREFS="홋카이도 北海道,아오모리 青森県,이와테 岩手県,미야기 宮城県,아키타 秋田県,야마가타 山形県,후쿠시마 福島県,이바라키 茨城県,도치기 栃木県,군마 群馬県,사이타마 埼玉県,지바 千葉県,도쿄 東京都,가나가와 神奈川県,니가타 新潟県,도야마 富山県,이시카와 石川県,후쿠이 福井県,야마나시 山梨県,나가노 長野県,기후 岐阜県,시즈오카 静岡県,아이치 愛知県,미에 三重県,시가 滋賀県,교토 京都府,오사카 大阪府,효고 兵庫県,나라 奈良県,와카야마 和歌山県,돗토리 鳥取県,시마네 島根県,오카야마 岡山県,히로시마 広島県,야마구치 山口県,도쿠시마 徳島県,가가와 香川県,에히메 愛媛県,고치 高知県,후쿠오카 福岡県,사가 佐賀県,나가사키 長崎県,구마모토 熊本県,오이타 大分県,미야자키 宮崎県,가고시마 鹿児島県,오키나와 沖縄県".split(",").map(s=>{const[ko,ja]=s.split(" ");return{ko,ja}});
+const AL={"가가와":["카가와"],"지바":["치바"],"기후":["키후"],"홋카이도":["훗카이도","북해도"],"가고시마":["카고시마"],"가나가와":["카나가와"],"고치":["코치"],"교토":["쿄토"],"구마모토":["쿠마모토"],"이바라키":["이바라기"],"도쿄":["토쿄"],"도쿠시마":["토쿠시마"],"도야마":["토야마"],"도치기":["토치기"],"돗토리":["톳토리"]};
+const ADM={"都":"도","府":"부","県":"현"};
+const KS="北5海9道12青8森12県9岩8手4宮10城9秋9田5山3形7福13島10茨9栃9木4群13馬10埼11玉5千3葉12東8京8都11神9奈8川3新13潟15富12石5井4梨11長8野11岐7阜8静14岡8愛13知8三3重9滋12賀12府8大3阪7兵7庫10良7和8歌14鳥11取8根10広5口3徳14香9媛12高10佐7崎11熊14本5分4鹿11児7沖7縄15";
+const SC={};KS.replace(/(\D)(\d+)/g,(_,c,n)=>{SC[c]=+n;return ""});
+const KANJI=[...new Set(PREFS.flatMap(p=>[...p.ja]))].sort((a,b)=>(SC[a]||99)-(SC[b]||99));
+const GR="北きた海うみ道みち青あお森もり県けん岩いわ手て宮みや城しろ秋あき田た山やま形かたち福ふく島しま茨いばら栃とち木き群ぐん馬うま埼さい玉たま千せん葉は東ひがし京きょう都と神かみ奈な川かわ新しん潟かた富とみ石いし井い梨なし長なが野の岐ぎ阜ふ静しず岡おか愛あい知ち三さん重おも滋しげ賀が府ふ大だい阪さか兵へい庫こ良りょう和わ歌うた鳥とり取とり根ね広ひろ口くち徳とく香かおり媛ひめ高たか佐さ崎さき熊くま本ほん分ぶん鹿しか児じ沖おき縄なわ";
+const RD={};GR.replace(/([^\u3040-\u309F])([\u3040-\u309F]+)/g,(_,c,r)=>{RD[c]=r.normalize("NFD").replace(/[\u3099\u309A]/g,"");return ""});
+const KANJI_GJ=[...KANJI].sort((a,b)=>{const x=RD[a]||"",y=RD[b]||"";return x<y?-1:x>y?1:(SC[a]||99)-(SC[b]||99)});
+const URLS=["https://cdn.jsdelivr.net/gh/dataofjapan/land@master/japan.topojson","https://raw.githubusercontent.com/dataofjapan/land/master/japan.topojson"];
+const rv=r=>r.slice().reverse();
+function fix(f){if(d3.geoArea(f)<=2*Math.PI)return f;const g=f.geometry,fr=p=>p.map(rv);return{...f,geometry:{type:g.type,coordinates:g.type==="Polygon"?fr(g.coordinates):g.coordinates.map(fr)}}}
+function part(f){if(f.geometry.type!=="MultiPolygon")return f;let b=null,m=-1;for(const c of f.geometry.coordinates){const a=d3.geoArea({type:"Polygon",coordinates:c});if(a>m){m=a;b=c}}return{type:"Feature",geometry:{type:"Polygon",coordinates:b}}}
+async function loadData(){
+  for(const u of URLS){try{
+    const t=await(await fetch(u)).json(),fs=topojson.feature(t,t.objects[Object.keys(t.objects)[0]]).features;
+    return fs.map((f,n)=>{const p=f.properties||{};let i=PREFS.findIndex(x=>x.ja===p.nam_ja);if(i<0)i=(+p.id>=1&&+p.id<=47)?+p.id-1:n;return{i,f:fix(f)}});
+  }catch(e){console.warn("map load failed",u,e)}}
+  throw 0;
+}
+function check(mode,p,s){
+  s=s.normalize("NFC").replace(/\s+/g,"");if(!s)return false;
+  const last=p.ja.slice(-1);
+  if(mode==="ko"){const suf=ADM[last]||"";return[p.ko,...(AL[p.ko]||[])].some(b=>s===b||(suf&&s===b+suf))}
+  return s===p.ja||(!!ADM[last]&&s===p.ja.slice(0,-1));
+}
+const init=n=>{const a=[...Array(47).keys()];for(let i=46;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return{order:a.slice(0,n),pos:0,st:{},ok:0,bad:0,sk:0,score:0,streak:0,ms:0,tr:0,miss:[]}};
+
+const CAP="삿포로시,아오모리시,모리오카시,센다이시,아키타시,야마가타시,후쿠시마시,미토시,우쓰노미야시,마에바시시,사이타마시,지바시,신주쿠구,요코하마시,니가타시,도야마시,가나자와시,후쿠이시,고후시,나가노시,기후시,시즈오카시,나고야시,쓰시,오쓰시,교토시,오사카시,고베시,나라시,와카야마시,돗토리시,마쓰에시,오카야마시,히로시마시,야마구치시,도쿠시마시,다카마쓰시,마쓰야마시,고치시,후쿠오카시,사가시,나가사키시,구마모토시,오이타시,미야자키시,가고시마시,나하시".split(",");
+const CAPJ="札幌市,青森市,盛岡市,仙台市,秋田市,山形市,福島市,水戸市,宇都宮市,前橋市,さいたま市,千葉市,新宿区,横浜市,新潟市,富山市,金沢市,福井市,甲府市,長野市,岐阜市,静岡市,名古屋市,津市,大津市,京都市,大阪市,神戸市,奈良市,和歌山市,鳥取市,松江市,岡山市,広島市,山口市,徳島市,高松市,松山市,高知市,福岡市,佐賀市,長崎市,熊本市,大分市,宮崎市,鹿児島市,那覇市".split(",");
+const cut=t=>{let o="";for(const x of t.split(/(?<=[.。])\s+/)){if(o&&(o+x).length>170)break;o+=(o?" ":"")+x}return o.length>220?o.slice(0,200)+"…":o};
+async function wiki(p){
+  for(const[l,t]of[["ko",p.ko+(ADM[p.ja.slice(-1)]||"")],["ja",p.ja]]){
+    try{const r=await fetch("https://"+l+".wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t));if(!r.ok)continue;const j=await r.json();if(j.extract)return cut(j.extract)}catch(e){}
+  }
+  return null;
+}
+function useMapBox(){const ref=useRef(),[size,setSize]=useState({w:0,h:0});useEffect(()=>{const el=ref.current,ro=new ResizeObserver(()=>setSize({w:el.clientWidth,h:el.clientHeight}));ro.observe(el);return()=>ro.disconnect()},[]);return[ref,size]}
+function buildGeo(feats,size){
+  const{w,h:H}=size;if(!feats||w<10||H<10)return null;
+  const pr=d3.geoMercator().fitExtent([[12,12],[w-12,H-12]],{type:"MultiPoint",coordinates:[[128.6,29.2],[146.2,45.9]]});
+  const iw=Math.max(84,Math.min(w*.24,170)),ih=iw*.72,o=feats.find(x=>x.i===46);
+  const pi=d3.geoMercator().fitExtent([[18,18],[12+iw-6,12+ih-6]],o.f);
+  const items=feats.map(x=>{const pg=d3.geoPath(x.i===46?pi:pr),pt=part(x.f);return{i:x.i,d:pg(x.f),a:pg.area(pt),c:pg.centroid(pt)}});
+  return{items,iw,ih};
+}
+
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fmt=t=>{const x=Math.floor(t/1000);return String(x/60|0).padStart(2,"0")+":"+String(x%60).padStart(2,"0")};
+const grade=a=>a>=.95?"S":a>=.8?"A":a>=.6?"B":"C";
+const st=(l,v,b)=>h("div",{key:l,className:"st"},h("span",null,l),h("b",{key:v,className:b?"bump":""},v));
+const row=(a,b)=>h("p",{key:a},h("span",null,a),h("b",null,b));
+const ICO={home:["M3 11 12 3l9 8","M5 9.5V21h14V9.5"],hint:["M9 18h6","M10 21h4","M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3Z"],skip:["m5 4 10 8-10 8Z","M19 5v14"],x:["M18 6 6 18","m6 6 12 12"],del:["M20 5H9l-7 7 7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z","m18 9-6 6","m12 9 6 6"]};
+const icon=k=>h("svg",{width:18,height:18,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.5,strokeLinecap:"round",strokeLinejoin:"round"},ICO[k].map((d,i)=>h("path",{key:i,d})));
+const KR="あかさたなはまやらわ";
+const rowOf=c=>{const ch=(RD[c]||"あ")[0];let r=0;for(let i=0;i<KR.length;i++)if(KR[i]<=ch)r=i;return KR[r]+"行"};
+function kcells(sort,on,setInput,pd){
+  const out=[];let last=null;
+  (sort==="st"?KANJI:KANJI_GJ).forEach(c=>{
+    const k=sort==="st"?SC[c]+"획":rowOf(c);
+    if(k!==last){out.push(h("div",{key:"g"+k,className:"gl"},k));last=k}
+    out.push(h("button",{key:c,className:"k",onMouseDown:pd,onClick:()=>{if(on)setInput(s=>s.length<5?s+c:s)}},c));
+  });
+  return out;
+}
+function Quiz({feats,err,load,count,onHome}){
+  const[mode,setMode]=useState("ko"),[g,setG]=useState(()=>init(count)),[phase,setPhase]=useState("ask"),[hold,setHold]=useState(false);
+  const[input,setInput]=useState(""),[flash,setFlash]=useState(false),[hint,setHint]=useState(""),[gain,setGain]=useState(0);
+  const[t0,setT0]=useState(null),[now,setNow]=useState(0),[best]=useState(()=>LS.get("best"+count)||0);
+  const inRef=useRef(),tm=useRef(),[mapRef,size]=useMapBox(),[sort,setSort]=useState("st"),pd=e=>e.preventDefault();
+  const cur=g.order[g.pos],ready=!!feats&&cur!=null,fin=!!feats&&cur==null;
+  useEffect(()=>{if(phase==="ask"&&inRef.current&&(mode==="ko"||matchMedia("(pointer:fine)").matches))inRef.current.focus()},[mode,phase,cur,feats]);
+  useEffect(()=>{if(ready&&t0===null)setT0(Date.now())},[ready,t0]);
+  useEffect(()=>{if(t0===null||cur==null)return;const id=setInterval(()=>setNow(Date.now()-t0),250);return()=>clearInterval(id)},[t0,cur==null]);
+  useEffect(()=>{if(fin&&t0!==null){setNow(Date.now()-t0);if(g.score>best)LS.set("best"+count,g.score)}},[fin]);
+
+  const next=()=>{clearTimeout(tm.current);setG(x=>({...x,pos:x.pos+1,tr:0}));setPhase("ask");setHold(false);setInput("");setHint("");setGain(0)};
+  const submit=()=>{
+    if(phase!=="ask"||!ready)return;
+    if(check(mode,PREFS[cur],input)){
+      const gn=Math.max(20,100-25*g.tr-(hint?30:0))+Math.min(g.streak,5)*10;
+      setGain(gn);setG(x=>({...x,ok:x.ok+1,score:x.score+gn,streak:x.streak+1,ms:Math.max(x.ms,x.streak+1),st:{...x.st,[cur]:1}}));
+      setPhase("rev");tm.current=setTimeout(next,900);
+    }else if(input.trim()){
+      setG(x=>({...x,bad:x.bad+1,streak:0,tr:x.tr+1,miss:x.miss.includes(cur)?x.miss:[...x.miss,cur]}));
+      setFlash(true);setTimeout(()=>setFlash(false),500);if(mode==="kj")setInput("");
+    }
+  };
+  const skip=()=>{if(phase!=="ask"||!ready)return;setG(x=>({...x,sk:x.sk+1,streak:0,miss:x.miss.includes(cur)?x.miss:[...x.miss,cur],st:{...x.st,[cur]:1}}));setPhase("rev");setHold(true)};
+  const doHint=()=>{if(phase!=="ask"||!ready||hint)return;const p=PREFS[cur],w=mode==="ko"?p.ko:p.ja;setHint(w[0]+"_".repeat(w.length-1))};
+  const reset=()=>{clearTimeout(tm.current);setG(init(count));setPhase("ask");setHold(false);setInput("");setHint("");setGain(0);setT0(null);setNow(0)};
+  useEffect(()=>{
+    const f=e=>{
+      if(e.key==="Enter"){if(e.isComposing||e.keyCode===229)return;e.preventDefault();phase==="rev"?(hold&&next()):submit()}
+      else if(e.key==="Backspace"&&mode==="kj"&&phase==="ask"&&e.target.tagName!=="INPUT"){e.preventDefault();setInput(s=>s.slice(0,-1))}
+    };
+    addEventListener("keydown",f);return()=>removeEventListener("keydown",f);
+  });
+
+  const geo=useMemo(()=>buildGeo(feats,size),[feats,size]);
+  const fill=i=>g.st[i]?"#8FD9B6":i===cur?(flash?"#C9184A":"#FF5C85"):"#FFFFFF";
+  const it=geo&&cur!=null?geo.items.find(x=>x.i===cur):null;
+  const done=Object.keys(g.st).length,acc=(count-g.miss.length)/count;
+
+  return h(React.Fragment,null,
+    h("div",{className:"hud q"},
+      h("button",{className:"btn",onClick:onHome},icon("home"),"홈"),
+      h("div",{className:"seg"},
+        h("button",{className:"btn"+(mode==="ko"?" on":""),onClick:()=>{setMode("ko");setInput("")}},"한글 입력"),
+        h("button",{className:"btn"+(mode==="kj"?" on":""),onClick:()=>{setMode("kj");setInput("")}},"한자 입력")),
+      h("div",{className:"stats"},st("점수",g.score.toLocaleString(),1),st("연속",g.streak,1),st("시간",fmt(now)),st("진행",done+"/"+count)),
+      h("div",{className:"acts"},h("button",{className:"btn",onClick:doHint},icon("hint"),"힌트"),h("button",{className:"btn",onClick:skip},icon("skip"),"건너뛰기"))),
+    h("div",{className:"bar"},h("i",{style:{width:done/count*100+"%"}})),
+    h("div",{className:"map",ref:mapRef},
+      h("svg",{width:size.w,height:size.h,style:{position:"absolute",inset:0}},
+        geo&&h(React.Fragment,null,
+          h("rect",{x:12,y:12,width:geo.iw,height:geo.ih,fill:"rgba(255,255,255,.55)",stroke:"#9CCBE6",strokeWidth:1}),
+          geo.items.map(x=>h("path",{key:x.i,className:x.i===cur&&phase==="ask"?"tgt":"",d:x.d,fill:fill(x.i),stroke:"#DDF0FA",strokeWidth:1,strokeLinejoin:"round"})),
+          it&&phase==="ask"&&it.a<800&&h("g",null,h("circle",{cx:it.c[0],cy:it.c[1],r:Math.max(18,Math.sqrt(it.a)/2+12),fill:"none",stroke:flash?"#C9184A":"#FF5C85",strokeWidth:1.5}),h("circle",{className:"ring",cx:it.c[0],cy:it.c[1],r:Math.max(18,Math.sqrt(it.a)/2+12),fill:"none",stroke:"#FF5C85",strokeWidth:1.5})))),
+      !feats&&!err&&h("div",{className:"msg"},"불러오는 중"),
+      err&&h("div",{className:"msg"},"지도 데이터를 불러오지 못했습니다",h("button",{className:"btn",onClick:load},"다시 시도")),
+      fin&&h("div",{className:"msg res"},h("div",{className:"rbox"},
+        h("div",{className:"gr"},grade(acc)),
+        row("점수",g.score.toLocaleString()),row("정확도",Math.round(acc*100)+"%"),row("시간",fmt(now)),row("최고 연속",g.ms),
+        row("최고 점수",Math.max(best,g.score).toLocaleString()+(best>0&&g.score>best?"  신기록":"")),
+        g.miss.length>0&&h("div",{key:"m"},h("div",{className:"lab"},"놓친 지역"),h("div",{className:"chips",style:{marginTop:8}},g.miss.map(i=>h("span",{key:i,className:"chip"},PREFS[i].ko+" "+PREFS[i].ja)))),
+        h("div",{className:"acts"},h("button",{className:"btn pri big",onClick:reset},"다시 시작"),h("button",{className:"btn big",onClick:onHome},"홈"))))),
+    h("div",{className:"rev"},phase==="rev"&&cur!=null?[
+      h("b",{key:1},PREFS[cur].ko),h("span",{key:2,className:"ja"},PREFS[cur].ja),
+      gain>0&&h("span",{key:4,className:"gn"},"+"+gain),
+      hold&&h("button",{key:3,className:"btn",onClick:next},"다음")]:
+      hint?h("span",{className:"ja"},"힌트 ",h("b",{style:{color:"var(--ink)"}},hint)):null),
+    h("div",{className:"panel"},
+      mode==="ko"?
+        h("div",{className:"row"},
+          h("input",{ref:inRef,className:"in"+(flash?" bad shake":""),value:input,"aria-label":"도도부현 이름",readOnly:phase!=="ask",autoComplete:"off",spellCheck:false,onChange:e=>setInput(e.target.value)}),
+          h("button",{className:"btn pri",onClick:submit},"확인")):
+        h(React.Fragment,null,
+          h("div",{className:"row kin"},
+            h("div",{className:"field"},
+              h("input",{ref:inRef,lang:"ja",className:"in slot"+(flash?" bad shake":""),value:input,"aria-label":"한자 입력",readOnly:phase!=="ask",autoComplete:"off",spellCheck:false,onChange:e=>setInput(e.target.value)}),
+              input&&h("button",{className:"ic",title:"초기화","aria-label":"초기화",onMouseDown:pd,onClick:()=>setInput("")},icon("x"))),
+            h("button",{className:"btn ib",title:"지우기","aria-label":"지우기",onMouseDown:pd,onClick:()=>setInput(s=>s.slice(0,-1))},icon("del")),
+            h("button",{className:"btn pri",onMouseDown:pd,onClick:submit},"확인")),
+          h("div",{className:"sortbar"},h("div",{className:"seg sm"},
+            h("button",{className:"btn"+(sort==="st"?" on":""),onClick:()=>setSort("st")},"획수순"),
+            h("button",{className:"btn"+(sort==="gj"?" on":""),onClick:()=>setSort("gj")},"오십음도순"))),
+          h("div",{className:"grid"},kcells(sort,phase==="ask",setInput,pd)))));
+}
+
+function Explore({feats,err,load,onHome}){
+  const[ref,size]=useMapBox(),geo=useMemo(()=>buildGeo(feats,size),[feats,size]);
+  const[hv,setHv]=useState(null),[info,setInfo]=useState({});
+  const hi=hv?hv.i:-1;
+  useEffect(()=>{if(hi<0||info[hi]!==undefined)return;wiki(PREFS[hi]).then(t=>setInfo(m=>({...m,[hi]:t||""})))},[hi]);
+  const on=i=>e=>{const r=ref.current.getBoundingClientRect();setHv({i,x:e.clientX-r.left,y:e.clientY-r.top})};
+  const W=270,H=210,px=hv?(hv.x+16+W>size.w?Math.max(8,hv.x-16-W):hv.x+16):0,py=hv?(hv.y+16+H>size.h?Math.max(8,hv.y-16-H):hv.y+16):0;
+  const p=hv?PREFS[hv.i]:null,tx=hv?info[hv.i]:null;
+  return h(React.Fragment,null,
+    h("div",{className:"hud"},h("button",{className:"btn",onClick:onHome},icon("home"),"홈"),h("span",{className:"sub"},"지도 탐색")),
+    h("div",{className:"map",ref},
+      h("svg",{width:size.w,height:size.h,style:{position:"absolute",inset:0},onClick:e=>{if(e.target.tagName==="svg")setHv(null)}},
+        geo&&h(React.Fragment,null,
+          h("rect",{x:12,y:12,width:geo.iw,height:geo.ih,fill:"rgba(255,255,255,.55)",stroke:"#9CCBE6",strokeWidth:1,style:{pointerEvents:"none"}}),
+          geo.items.map(x=>h("path",{key:x.i,d:x.d,fill:hv&&hv.i===x.i?"#FF5C85":"#FFFFFF",stroke:"#DDF0FA",strokeWidth:1,strokeLinejoin:"round",onPointerEnter:on(x.i),onPointerMove:on(x.i),onClick:on(x.i),onPointerLeave:e=>{if(e.pointerType==="mouse")setHv(null)}})))),
+      !feats&&!err&&h("div",{className:"msg"},"불러오는 중"),
+      err&&h("div",{className:"msg"},"지도 데이터를 불러오지 못했습니다",h("button",{className:"btn",onClick:load},"다시 시도")),
+      p&&h("div",{className:"pop",style:{left:px,top:py}},
+        h("div",{className:"pn"},h("b",null,p.ko),h("span",null,p.ja)),
+        h("div",{className:"pr"},h("span",null,(ADM[p.ja.slice(-1)]||"도")+"청 소재지"),h("b",null,CAP[hv.i]," ",h("span",null,CAPJ[hv.i]))),
+        h("p",{className:"pt"},tx===undefined?"불러오는 중":(tx||"정보를 불러오지 못했습니다")),
+        tx&&h("div",{className:"ps"},"Wikipedia"))));
+}
+function Home({count,setCount,go,feats}){
+  const[ref,size]=useMapBox(),geo=useMemo(()=>buildGeo(feats,size),[feats,size]);
+  const set=v=>setCount(Math.max(1,Math.min(47,Math.round(+v)||1)));
+  const rec=LS.get("best"+count)||0;
+  return h("div",{className:"home"},
+    h("div",{className:"petals"},[...Array(8)].map((_,i)=>h("i",{key:i,style:{left:(4+i*12)+"%",animationDelay:(-i*1.9)+"s",animationDuration:(10+i%3*3)+"s"}}))),
+    h("div",{className:"hmap",ref},h("div",{className:"sun"}),geo&&h("svg",{width:size.w,height:size.h},geo.items.filter(x=>x.i!==46).map(x=>h("path",{key:x.i,d:x.d,fill:"#FFFFFF",stroke:"#DDF0FA",strokeWidth:1})))),
+    h("div",{className:"hbox"},
+      h("h1",null,"都道府県"),h("p",{className:"sub"},"도도부현 지도 퀴즈"),
+      h("div",{className:"lab"},"문제 수"),
+      h("div",{className:"chips"},[5,10,20,47].map(n=>h("button",{key:n,className:"btn"+(count===n?" on":""),onClick:()=>set(n)},n))),
+      h("div",{className:"step"},
+        h("button",{className:"btn",onClick:()=>set(count-1)},"−"),
+        h("input",{className:"in num",type:"number",min:1,max:47,value:count,"aria-label":"문제 수",onChange:e=>set(e.target.value)}),
+        h("button",{className:"btn",onClick:()=>set(count+1)},"+")),
+      h("div",{className:"rec"},h("span",null,"최고 점수"),h("b",null,rec.toLocaleString())),
+      h("button",{className:"btn pri big",onClick:()=>go("quiz")},"퀴즈 시작"),
+      h("button",{className:"btn big",onClick:()=>go("explore")},"지도 탐색")));
+}
+
+function Root(){
+  const[screen,setScreen]=useState("home"),[count,setCount]=useState(10),[feats,setFeats]=useState(null),[err,setErr]=useState(false);
+  const load=()=>{setErr(false);loadData().then(setFeats).catch(()=>setErr(true))};
+  useEffect(()=>{load()},[]);
+  const d={feats,err,load,onHome:()=>setScreen("home")};
+  return h("div",{className:"app"},
+    h("div",{key:screen,className:"scr"},screen==="home"?h(Home,{count,setCount,go:setScreen,feats}):screen==="quiz"?h(Quiz,{...d,count}):h(Explore,d)),
+    h("div",{className:"foot"},"\u00A9 2026 Hachae"));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(Root));
+</script>
+</body>
+</html>
